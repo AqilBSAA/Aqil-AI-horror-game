@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -7,13 +8,23 @@ public class InputManager : MonoBehaviour, IPlayerActions
 {
     public UnityEvent<Vector2> OnMoveInput;
     public UnityEvent<bool> OnSprintInput;
-    private GameInputAction _inputAction; 
+    public UnityEvent OnInteractInput;
+    public UnityEvent OnFlashlightInput;
+    private GameInputAction _inputAction;
+
+    public void OnFlashlight(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            OnFlashlightInput?.Invoke();
+        }
+    }
 
     public void OnInteract(InputAction.CallbackContext context) 
     { 
         if (context.performed) 
         { 
-            Debug.Log("Interact"); 
+            OnInteractInput?.Invoke(); 
         } 
     }
 
