@@ -34,7 +34,7 @@ public class RotatingDoor : Door
     {
         _isAnimating = true;
         float startAngle = _doorTransform.localEulerAngles.y;
-        float time = 0;
+        float time = 0f;
 
         while (time < _duration)
         {
