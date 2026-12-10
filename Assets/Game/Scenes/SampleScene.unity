@@ -243,7 +243,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3.5
+  m_Speed: 2
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -270,6 +270,8 @@ MonoBehaviour:
   m_Graph: {fileID: -4136538903585736113, guid: 89bc48f73d63a374583b67f614b8770f, type: 2}
   m_BlackboardVariableOverridesList:
   - rid: 5881013025309458468
+  - rid: 5881013030809763933
+  - rid: 5881013030809764014
   m_OriginalGraph: {fileID: -4136538903585736113, guid: 89bc48f73d63a374583b67f614b8770f, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -284,6 +286,22 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 192239509}
+    - rid: 5881013030809763933
+      type: {class: 'BlackboardVariable`1[[GhostAIController, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 2053211219934251719
+          m_Value1: 1781435801887802409
+        Name: AI Controller
+        m_Value: {fileID: 192239515}
+    - rid: 5881013030809764014
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 16741278434806363219
+          m_Value1: 5407212577757372825
+        Name: Target
+        m_Value: {fileID: 1056650203}
 --- !u!114 &192239514
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -303,6 +321,37 @@ MonoBehaviour:
   _targetLayer:
     serializedVersion: 2
     m_Bits: 384
+--- !u!114 &192239515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 192239509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bb62758ace3cf844bbad64474c432fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _behaviorGraphAgent: {fileID: 192239513}
+  _navMeshAgent: {fileID: 192239512}
+  _target: {fileID: 1056650208}
+  _sightPerception: {fileID: 192239514}
+  OnDespawn:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1459316101}
+        m_TargetAssemblyTypeName: GhostSpawner, Assembly-CSharp
+        m_MethodName: RestartSpawn
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &227950785
 GameObject:
   m_ObjectHideFlags: 0
@@ -972,6 +1021,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 9206396186915198149, guid: 15d0ee5ce35aa2b489168ad3f1e399f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 192239513}
+    - targetCorrespondingSourceObject: {fileID: 9206396186915198149, guid: 15d0ee5ce35aa2b489168ad3f1e399f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 192239515}
   m_SourcePrefab: {fileID: 100100000, guid: 15d0ee5ce35aa2b489168ad3f1e399f3, type: 3}
 --- !u!4 &649680869 stripped
 Transform:
@@ -1946,6 +1998,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1459316100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1459316102}
+  - component: {fileID: 1459316101}
+  m_Layer: 0
+  m_Name: GhostSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1459316101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1459316100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7dea0488ff017439a50d71d013697f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _aiController: {fileID: 192239515}
+  _minSpawnDelay: 5
+  _maxSpawnDelay: 8
+  _minSpawnDistance: 3
+  _maxSpawnDistance: 5
+--- !u!4 &1459316102
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1459316100}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1676119091
 GameObject:
   m_ObjectHideFlags: 0
@@ -2553,3 +2654,4 @@ SceneRoots:
   - {fileID: 699584970}
   - {fileID: 649680868}
   - {fileID: 227950787}
+  - {fileID: 1459316102}
