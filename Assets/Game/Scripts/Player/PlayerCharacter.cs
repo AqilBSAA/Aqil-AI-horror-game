@@ -32,6 +32,11 @@ public class PlayerCharacter : MonoBehaviour
         IsHiding = isHiding;
     }
 
+    public void Death()
+    {
+        Debug.Log("LOSE!");
+    }
+
     private void Awake()
     {
         Cursor.visible = false;
