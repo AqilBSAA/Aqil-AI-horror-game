@@ -12,6 +12,8 @@ public class PlayerCharacterStamina : MonoBehaviour
     [SerializeField]
     private float _staminaRegenValue = 20;
 
+    [SerializeField]
+    private AudioSource _breathingAudio;
 
     private float _currentStamina;
     private Coroutine _stopRegenStaminaCoroutine;
@@ -20,8 +22,12 @@ public class PlayerCharacterStamina : MonoBehaviour
     private void Start()
     {
         _currentStamina = _maxStamina;
+
         HUDManager.Instance.StaminaUI.SetStaminaFill(_currentStamina, _maxStamina);
-    }    
+
+        _breathingAudio.loop = true;
+        _breathingAudio.Play();
+    }
 
     private void Update()
     {
@@ -37,8 +43,9 @@ public class PlayerCharacterStamina : MonoBehaviour
                 StopCoroutine(_stopRegenStaminaCoroutine);
                 _stopRegenStaminaCoroutine = null;
             }
+
             _isWaitingRegenStamina = false;
-            // Player is sprinting, decrease stamina
+
             if (_currentStamina > 0)
             {
                 _currentStamina = _currentStamina - _sprintStaminaCost * Time.deltaTime;
@@ -50,7 +57,6 @@ public class PlayerCharacterStamina : MonoBehaviour
         }
         else
         {
-            // Regenerate stamina when not sprinting
             if (_currentStamina < _maxStamina)
             {
                 _currentStamina = _currentStamina + _staminaRegenValue * Time.deltaTime;
@@ -61,8 +67,12 @@ public class PlayerCharacterStamina : MonoBehaviour
                 _isWaitingRegenStamina = true;
             }
         }
+
         _currentStamina = Mathf.Clamp(_currentStamina, 0, _maxStamina);
+
         HUDManager.Instance.StaminaUI.SetStaminaFill(_currentStamina, _maxStamina);
+
+        _breathingAudio.volume = 1 - (_currentStamina / _maxStamina);
     }
 
     private IEnumerator StopRegenStaminaWait()

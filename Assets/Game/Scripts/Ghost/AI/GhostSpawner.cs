@@ -6,9 +6,9 @@ public class GhostSpawner : MonoBehaviour
     [SerializeField]
     private GhostAIController _aiController;
     [SerializeField]
-    private float _minSpawnDelay = 5f;
+    private float _minSpawnDelay = 10f;
     [SerializeField]
-    private float _maxSpawnDelay = 8f;
+    private float _maxSpawnDelay = 20f;
     [SerializeField]
     private float _minSpawnDistance = 3f;
     [SerializeField]

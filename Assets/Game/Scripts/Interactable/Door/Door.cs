@@ -21,6 +21,7 @@ public abstract class Door : MonoBehaviour, IInteractable
 
     public UnityEvent OnDoorOpen;
     public UnityEvent OnDoorClose;
+    public UnityEvent OnOpenLockedDoor;
 
     public string Name => _name;
     public bool IsAnimating => _isAnimating;
@@ -31,10 +32,15 @@ public abstract class Door : MonoBehaviour, IInteractable
         if (_isLocked == true)
         {
             bool haskey = character.Inventory.CheckItem(_keyID);
+
             if (haskey == true)
             {
                 _isLocked = false;
                 Open();
+            }
+            else
+            {
+                OnOpenLockedDoor?.Invoke();
             }
         }
         else
