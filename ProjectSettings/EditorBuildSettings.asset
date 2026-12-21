@@ -9,8 +9,8 @@ EditorBuildSettings:
     path: Assets/Game/Scenes/MainMenu.unity
     guid: 39ab4211209f23349bfa7c3233eb5086
   - enabled: 1
-    path: Assets/Game/Scenes/Gameplay-Testing.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Game/Scenes/Level 0 The backrooms.unity
+    guid: cb5ee7482ece7804c8b2b82896079d4c
   - enabled: 1
     path: Assets/Game/Scenes/LoseScreen.unity
     guid: 6a5ad933074343c459e89f83e9c95f09
